@@ -18,24 +18,27 @@ jobs:
       - name: Check out the project
         uses: actions/checkout@v4
 
-      - name: Restore web game build and save it to the repo
+      - name: Restore web game build v2.0 and save it to the repo
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
-          if [ ! -f android-project/www/index.html ]; then
-            mkdir -p android-project/www
-            curl -fsSL --retry 4 --retry-delay 5 -o /tmp/game.html.gz https://pomf2.lain.la/f/9fn41djb.gz
-            gunzip -c /tmp/game.html.gz > android-project/www/index.html
-          fi
-          echo "70c8ff62926d87b60789095f2ab088de715441b6c91405dae029a6204f98a1a2  android-project/www/index.html" | sha256sum -c -
-          ls -la android-project/www/index.html
+          curl -fsSL --retry 5 --retry-delay 5 -o /tmp/szr-www.zip.gz https://pomf2.lain.la/f/h85140fp.gz
+          echo "93a3be2a1f6c6794b9892d58d79eb4b4347b19ee755ee3d9a359d13d0ca3569f  /tmp/szr-www.zip.gz" | sha256sum -c -
+          rm -rf android-project/www
+          mkdir -p android-project/www
+          gunzip -c /tmp/szr-www.zip.gz > /tmp/szr-www.zip
+          unzip -q /tmp/szr-www.zip -d android-project/www
+          test -f android-project/www/index.html
+          test -f android-project/www/assets/sky/evening_road_1k.hdr
+          test -f android-project/www/js/main.js
+          du -sh android-project/www
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add android-project/www/index.html
+          git add -A android-project/www
           if git diff --cached --quiet; then
             echo "web game already in repo"
           else
-            git commit -m "Add v1.0.0 web game build (Stage 23) [skip ci]"
+            git commit -m "Update web game build v2.0 (real 3D assets, 7 missions) [skip ci]"
             git push
           fi
 
