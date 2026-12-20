@@ -1,6 +1,6 @@
 {
   "name": "shadow-zero-rebirth",
-  "version": "0.16.0",
+  "version": "1.0.0",
   "private": true,
   "description": "SHADOW ZERO: REBIRTH - Android wrapper (Capacitor) around the HTML game build",
   "scripts": {
