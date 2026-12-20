@@ -1,0 +1,18 @@
+{
+  "name": "shadow-zero-rebirth",
+  "version": "0.16.0",
+  "private": true,
+  "description": "SHADOW ZERO: REBIRTH - Android wrapper (Capacitor) around the HTML game build",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android",
+    "apk:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
