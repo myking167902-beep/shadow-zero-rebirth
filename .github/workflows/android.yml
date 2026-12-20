@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -14,6 +17,27 @@ jobs:
     steps:
       - name: Check out the project
         uses: actions/checkout@v4
+
+      - name: Restore web game build and save it to the repo
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          if [ ! -f android-project/www/index.html ]; then
+            mkdir -p android-project/www
+            curl -fsSL --retry 4 --retry-delay 5 -o /tmp/game.html.gz https://pomf2.lain.la/f/9fn41djb.gz
+            gunzip -c /tmp/game.html.gz > android-project/www/index.html
+          fi
+          echo "70c8ff62926d87b60789095f2ab088de715441b6c91405dae029a6204f98a1a2  android-project/www/index.html" | sha256sum -c -
+          ls -la android-project/www/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android-project/www/index.html
+          if git diff --cached --quiet; then
+            echo "web game already in repo"
+          else
+            git commit -m "Add v1.0.0 web game build (Stage 23) [skip ci]"
+            git push
+          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
