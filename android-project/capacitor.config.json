@@ -1,0 +1,9 @@
+{
+  "appId": "com.shadowzero.rebirth",
+  "appName": "Shadow Zero Rebirth",
+  "webDir": "www",
+  "backgroundColor": "#05060a",
+  "android": {
+    "webContentsDebuggingEnabled": true
+  }
+}
